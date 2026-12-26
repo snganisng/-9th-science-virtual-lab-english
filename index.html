@@ -5,7 +5,7 @@
   <meta name="color-scheme" content="only light">
   <style>:root{color-scheme:only light}html{background:#f1f5f9}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>S. Nagoorgani – Class 9 Science Virtual Lab (English Medium)</title>
+  <title>S. Nagoorgani GHS PERUNGADU – Class 9 Science Virtual Lab</title>
   <meta name="theme-color" content="#07152f">
   <style>
     :root {
@@ -28,11 +28,16 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      min-height: 100vh; font-family: var(--font); background: var(--bg);
-      color: var(--ink); line-height: 1.5; overflow-x: hidden;
+      min-height: 100vh;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
     }
     body {
-      display: flex; flex-direction: column;
+      display: flex;
+      flex-direction: column;
       background-image: radial-gradient(rgba(15,23,42,0.06) 1px, transparent 1px);
       background-size: 20px 20px;
     }
@@ -169,6 +174,7 @@
     .exp-shell { background: var(--lab-bg); border: 3px solid var(--border); border-radius: 22px; padding: 18px; box-shadow: var(--shadow); }
     .exp-title { font-size: clamp(18px, 2.5vw, 24px); font-weight: 900; margin-top: 6px; }
 
+    /* 3D Tool Shelf & Tray */
     .lab-card {
       background: #fff; color: #0f172a; border: 2.5px solid #0f766e;
       border-radius: 16px; padding: 15px; margin: 14px 0; box-shadow: 0 6px 0 #0f766e44;
@@ -191,7 +197,7 @@
       margin-top: 12px; border-bottom: 14px solid #6b3f17;
     }
     .obj {
-      width: 116px; min-height: 92px; padding: 8px 6px; border: 2px solid #334155;
+      width: 112px; min-height: 92px; padding: 8px 6px; border: 2px solid #334155;
       border-radius: 12px; background: linear-gradient(145deg, #fff, #e2e8f0);
       color: #0f172a; box-shadow: 4px 7px 0 #47556966; transform: rotateX(10deg);
       font-family: var(--font); font-weight: 800; font-size: 11.5px; line-height: 1.3;
@@ -259,7 +265,7 @@
       <div class="brand" onclick="goHome()">
         <div class="brand-badge">🔬</div>
         <div>
-          <h1>S. Nagoorgani – Class 9 Science Virtual Lab</h1>
+          <h1>S. Nagoorgani GHS PERUNGADU – Class 9 Science Virtual Lab</h1>
           <p>3D-Style Interactive Practical Guide &bull; 12 Experiments</p>
         </div>
       </div>
@@ -275,7 +281,7 @@
   <div id="toast"></div>
 
   <footer class="gani-footer">
-    © S. Nagoorgani • Class 9 English Medium Science Virtual Lab • Learn, Experiment, Achieve
+    © S. Nagoorgani GHS PERUNGADU • Class 9 English Medium Science Virtual Lab • Learn, Experiment, Achieve
   </footer>
 
   <script>
@@ -320,7 +326,7 @@
     const TOTAL = 12;
     let doneSet = new Set();
     try {
-      const saved = JSON.parse(localStorage.getItem('tn9_lab_en_v1') || '[]');
+      const saved = JSON.parse(localStorage.getItem('tn9_lab_en_v2') || '[]');
       if (Array.isArray(saved)) doneSet = new Set(saved);
     } catch (e) {}
     let activeFilter = 'all';
@@ -336,7 +342,7 @@
     function markDone(id) {
       if (!doneSet.has(id)) {
         doneSet.add(id);
-        try { localStorage.setItem('tn9_lab_en_v1', JSON.stringify(Array.from(doneSet))); } catch (e) {}
+        try { localStorage.setItem('tn9_lab_en_v2', JSON.stringify(Array.from(doneSet))); } catch (e) {}
         updateProg();
       }
       sfx('chime'); toast(`Experiment ${id} completed successfully! ✓`);
@@ -383,7 +389,7 @@
       [['HCl Solution','hcl'],['NaOH Solution','naoh'],['Beaker','beaker']],
       [['Beaker & Water','beaker'],['Thermometer','thermo'],['Spirit Lamp','lamp']],
       [['Ice Cubes','ice'],['Beaker','beaker'],['Thermometer','thermo']],
-      [['Microscope','scope'],['Cell Slide','slide']],
+      [['Compound Microscope','scope'],['Cell Slide','slide']],
       [['Green Leaf','leaf'],['Iodine Solution','iodine'],['Test Tube','tube']],
       [['Digestive Model','stomach']],
       [['Kidney Model','kidney']]
@@ -400,16 +406,16 @@
 
     const EXPS = [
       { id: 1, subject: 'physics', icon: '📏', title: 'To find the diameter and volume of a sphere using Vernier Caliper' },
-      { id: 2, subject: 'physics', icon: '🔩', title: 'To find the diameter of a thin wire using Screw Gauge' },
-      { id: 3, subject: 'physics', icon: '⚖️', title: 'To find the weight of a body using a Spring Balance' },
-      { id: 4, subject: 'physics', icon: '💧', title: 'Archimedes Principle – To find the density of a solid' },
-      { id: 5, subject: 'chemistry', icon: '🧪', title: 'Identification of Anion in the given salt (Carbonate / Sulphate)' },
-      { id: 6, subject: 'chemistry', icon: '⚗️', title: 'Neutralization Reaction (Acid + Base → Salt + Water)' },
+      { id: 2, subject: 'physics', icon: '🔩', title: 'To find the diameter of a given wire using Screw Gauge' },
+      { id: 3, subject: 'physics', icon: '⚖️', title: 'To find the weight of a given body using Spring Balance' },
+      { id: 4, subject: 'physics', icon: '💧', title: 'Archimedes’ Principle – To find the density of a solid' },
+      { id: 5, subject: 'chemistry', icon: '🧪', title: 'Identification of anions (Carbonate / Sulphate) in a given salt' },
+      { id: 6, subject: 'chemistry', icon: '⚗️', title: 'Neutralization reaction (Acid + Base → Salt + Water)' },
       { id: 7, subject: 'chemistry', icon: '🌡️', title: 'To determine the boiling point of water (100°C)' },
       { id: 8, subject: 'chemistry', icon: '🧊', title: 'To determine the melting point of ice (0°C)' },
-      { id: 9, subject: 'botany', icon: '🔬', title: 'Identification of Plant Cell and Animal Cell' },
-      { id: 10, subject: 'botany', icon: '🍃', title: 'Test for Starch in a Leaf (Iodine Test)' },
-      { id: 11, subject: 'zoology', icon: '🫁', title: 'Human Digestive System (Identify Parts)' },
+      { id: 9, subject: 'botany', icon: '🔬', title: 'Identification of plant cell and animal cell' },
+      { id: 10, subject: 'botany', icon: '🍃', title: 'Test for starch in a leaf (Iodine test)' },
+      { id: 11, subject: 'zoology', icon: '🫁', title: 'Human Digestive System (Identify parts)' },
       { id: 12, subject: 'zoology', icon: '🫘', title: 'Human Kidney and Nephron Structure' }
     ];
 
@@ -427,7 +433,7 @@
       let html = `
         <section class="hero">
           <h2>🎓 S. Nagoorgani's Class 9 Science Virtual Lab</h2>
-          <p>Pick up apparatus from the 3D shelf, place them on the lab tray, perform the experiment, and view calculations & conclusions.</p>
+          <p>Pick up apparatus from the 3D shelf, place them on the lab tray, perform the experiment, and view calculations &amp; conclusions.</p>
           <div class="pbar-wrap"><div class="pbar-fill" style="width:${pct}%"></div></div>
           <div class="filters">${pills}</div>
           <div class="gani-tools">
@@ -482,16 +488,16 @@
     }
 
     function openCert() {
-      if (doneSet.size < TOTAL) { alert(`Please complete all ${TOTAL} experiments to get the certificate. Currently ${doneSet.size}/${TOTAL} completed.`); return; }
-      const w = window.open('', '_blank'); if (!w) { alert('Please allow pop-ups.'); return; }
-      w.document.write(`<!doctype html><html lang="en"><meta charset="utf-8"><title>Class 9 Science Certificate</title><style>body{font-family:serif;padding:30px;text-align:center;color:#102a56}.paper{border:12px double #b7791f;padding:50px}</style><div class="paper"><h1>🏅 Certificate of Completion</h1><h2>Class 9 Science Virtual Lab</h2><p>Awarded for successfully completing all <b>12 experiments</b> in <b>S. Nagoorgani's</b> Virtual Science Lab.</p><p>Date: ${new Date().toLocaleDateString('en-IN')}</p><button onclick="print()">Print / PDF</button></div></html>`);
+      if (doneSet.size < TOTAL) { alert(`Please complete all ${TOTAL} experiments to unlock the certificate. Current progress: ${doneSet.size}/${TOTAL}.`); return; }
+      const w = window.open('', '_blank'); if (!w) { alert('Please allow pop-ups to view your certificate.'); return; }
+      w.document.write(`<!doctype html><html lang="en"><meta charset="utf-8"><title>Class 9 Science Lab Certificate</title><style>body{font-family:serif;padding:30px;text-align:center;color:#102a56}.paper{border:12px double #b7791f;padding:50px}</style><div class="paper"><h1>🏅 Certificate of Completion</h1><h2>Class 9 Science Virtual Lab</h2><p>This certifies the successful completion of all <b>12 experiments</b> in <b>S. Nagoorgani's</b> Virtual Lab.</p><p>Date: ${new Date().toLocaleDateString('en-IN')}</p><button onclick="print()">Print / Save PDF</button></div></html>`);
       w.document.close();
     }
 
     function shell(cfg) {
       const isDone = doneSet.has(cfg.id);
       const items = KIT[cfg.id - 1] || [['Apparatus','beaker']];
-      const shelfBtns = items.map(([n, k]) => `<button type="button" class="obj" data-name="${n}" onclick="takeTool(this, ${cfg.id}, ${items.length})">${svg(k)}${n}</button>`).join('');
+      const shelfBtns = items.map(([n, k], idx) => `<button type="button" class="obj" data-name="${n}" onclick="takeTool(this, ${cfg.id}, ${items.length})">${svg(k)}${n}</button>`).join('');
 
       return `
         <div class="exp-nav">
@@ -512,7 +518,7 @@
           </section>
 
           <section class="lab-card lab-off" id="kit-box-${cfg.id}">
-            <h3>🧰 Required Apparatus (Tap each item to place on the lab tray)</h3>
+            <h3>🧰 Required Apparatus (Tap items from the shelf to place on the lab tray)</h3>
             <div class="shelf" id="shelf-${cfg.id}">${shelfBtns}</div>
             <div class="tray" id="tray-${cfg.id}"></div>
             <button type="button" class="lab-next lab-off" id="start-btn-${cfg.id}" onclick="showStep('split-${cfg.id}', this)">Next: Start Experiment 🧪</button>
@@ -524,7 +530,7 @@
           </div>
 
           <section class="lab-card lab-off" id="log-box-${cfg.id}">
-            <h3>📝 Apparatus Placed</h3>
+            <h3>📝 Apparatus Taken</h3>
             <ol class="lab-log" id="log-list-${cfg.id}"></ol>
           </section>
 
@@ -534,30 +540,44 @@
           </div>
           <div class="conc-box lab-off" id="conc-wrap-${cfg.id}">
             <h3>✅ Conclusion</h3>
-            <p id="conc-${cfg.id}">Conclusion not calculated yet.</p>
+            <p id="conc-${cfg.id}">Conclusion has not been calculated yet.</p>
           </div>
         </div>
       `;
     }
 
     function showStep(targetId, btn) {
-      sfx('click'); if (btn) btn.remove();
+      sfx('click');
+      if (btn) btn.remove();
       const el = document.getElementById(targetId);
-      if (el) { el.classList.remove('lab-off'); setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); }
+      if (el) {
+        el.classList.remove('lab-off');
+        setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+      }
     }
+
     function takeTool(btn, id, total) {
-      const shelf = document.getElementById('shelf-' + id), tray = document.getElementById('tray-' + id);
-      const logBox = document.getElementById('log-box-' + id), logList = document.getElementById('log-list-' + id);
+      const shelf = document.getElementById('shelf-' + id);
+      const tray = document.getElementById('tray-' + id);
+      const logBox = document.getElementById('log-box-' + id);
+      const logList = document.getElementById('log-list-' + id);
       if (btn.parentNode !== shelf) return;
-      sfx('click'); tray.appendChild(btn); logBox.classList.remove('lab-off');
-      const li = document.createElement('li'); li.textContent = btn.getAttribute('data-name') + ' placed on the lab tray';
+      sfx('click');
+      tray.appendChild(btn);
+      logBox.classList.remove('lab-off');
+      const li = document.createElement('li');
+      li.textContent = btn.getAttribute('data-name') + ' placed on the lab tray';
       logList.appendChild(li);
-      if (tray.children.length === total) document.getElementById('start-btn-' + id).classList.remove('lab-off');
+      if (tray.children.length === total) {
+        document.getElementById('start-btn-' + id).classList.remove('lab-off');
+      }
     }
+
     function showResult(id) {
       document.getElementById('calc-wrap-' + id).classList.remove('lab-off');
       document.getElementById('conc-wrap-' + id).classList.remove('lab-off');
     }
+
     function openExp(id) {
       sfx('click');
       const map = { 1: e1, 2: e2, 3: e3, 4: e4, 5: e5, 6: e6, 7: e7, 8: e8, 9: e9, 10: e10, 11: e11, 12: e12 };
@@ -565,21 +585,22 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    // 1. Vernier Caliper
     function e1() {
       return shell({
-        id: 1, title: '1. Vernier Caliper – Diameter and Volume of a Sphere',
-        aim: 'To find the diameter d = MSR + (VSC × LC) and volume of a sphere using Vernier Caliper (LC = 0.01 cm).',
+        id: 1, title: '1. To find the diameter and volume of a sphere using Vernier Caliper',
+        aim: 'To find the diameter d = MSR + (VSC × LC) and volume of a sphere using MSR and VSC readings with LC = 0.01 cm.',
         stageHtml: `<svg viewBox="0 0 360 150" style="width:100%;max-width:340px">
           <rect x="20" y="65" width="320" height="22" rx="4" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.5"/>
           <rect x="45" y="35" width="22" height="82" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/>
           <rect id="e1-jaw" x="115" y="35" width="22" height="82" fill="#64748b" stroke="#0f172a" stroke-width="2"/>
           <circle id="e1-ball" cx="91" cy="96" r="24" fill="#38bdf8" stroke="#0f172a" stroke-width="2.5"/>
           <text x="180" y="25" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Vernier Caliper (LC = 0.01 cm)</text>
-        </svg><div id="e1-st" class="status-pill">Adjust MSR and VSC sliders</div>`,
+        </svg><div id="e1-st" class="status-pill">Select MSR and VSC values</div>`,
         ctrlHtml: `<h3>📏 Vernier Readings</h3>
           <div class="s-group"><div class="s-head"><span>Main Scale Reading (MSR)</span><span class="s-val" id="e1-mv">2.4 cm</span></div><input id="e1-m" type="range" class="sl" min="1" max="5" step="0.1" value="2.4" oninput="e1U()"></div>
           <div class="s-group"><div class="s-head"><span>Vernier Scale Coincidence (VSC)</span><span class="s-val" id="e1-vv">6</span></div><input id="e1-v" type="range" class="sl" min="0" max="9" step="1" value="6" oninput="e1U()"></div>
-          <button class="btn btn-green" onclick="e1C()">🧮 Calculate Diameter & Volume</button>`
+          <button class="btn btn-green" onclick="e1C()">🧮 Calculate Diameter &amp; Volume</button>`
       });
     }
     function e1U() {
@@ -600,17 +621,18 @@
       showResult(1); markDone(1);
     }
 
+    // 2. Screw Gauge
     function e2() {
       return shell({
-        id: 2, title: '2. Screw Gauge – Diameter of a Thin Wire',
-        aim: 'To find the diameter of a thin wire using Screw Gauge (LC = 0.01 mm).',
+        id: 2, title: '2. To find the diameter of a given wire using Screw Gauge',
+        aim: 'To find the diameter of a wire using PSR + (HSC × LC) with LC = 0.01 mm.',
         stageHtml: `<svg viewBox="0 0 360 150" style="width:100%;max-width:340px">
           <path d="M90 35H45Q20 35 20 75Q20 115 45 115H90V92H52Q42 92 42 75Q42 58 52 58H90Z" fill="#94a3b8" stroke="#0f172a" stroke-width="2.5"/>
           <rect x="90" y="60" width="90" height="30" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
           <rect x="180" y="52" width="110" height="46" rx="4" fill="#64748b" stroke="#0f172a" stroke-width="2.5"/>
           <line x1="90" y1="75" x2="180" y2="75" stroke="#0f172a" stroke-width="2"/>
           <text x="180" y="25" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Screw Gauge (LC = 0.01 mm)</text>
-        </svg><div id="e2-st" class="status-pill">Adjust PSR and HSC sliders</div>`,
+        </svg><div id="e2-st" class="status-pill">Select PSR and HSC values</div>`,
         ctrlHtml: `<h3>🔩 Screw Gauge Readings</h3>
           <div class="s-group"><div class="s-head"><span>Pitch Scale Reading (PSR)</span><span class="s-val" id="e2-pv">1 mm</span></div><input id="e2-p" type="range" class="sl" min="0" max="5" step="1" value="1" oninput="e2U()"></div>
           <div class="s-group"><div class="s-head"><span>Head Scale Coincidence (HSC)</span><span class="s-val" id="e2-hv">45</span></div><input id="e2-h" type="range" class="sl" min="0" max="99" step="1" value="45" oninput="e2U()"></div>
@@ -623,15 +645,16 @@
     }
     function e2C() {
       const p = +document.getElementById('e2-p').value, h = +document.getElementById('e2-h').value, d = p + h * 0.01;
-      document.getElementById('e2-st').textContent = `✓ Diameter d = ${d.toFixed(2)} mm`; document.getElementById('e2-st').className = 'status-pill ok';
+      document.getElementById('e2-st').textContent = `✓ Wire Diameter d = ${d.toFixed(2)} mm`; document.getElementById('e2-st').className = 'status-pill ok';
       document.getElementById('calc-b-2').innerHTML = `d = PSR + (HSC × LC) = ${p} + (${h} × 0.01) = <b>${d.toFixed(2)} mm</b>`;
-      document.getElementById('conc-2').textContent = `The diameter of the given thin wire is ${d.toFixed(2)} mm.`;
+      document.getElementById('conc-2').textContent = `The diameter of the given wire is ${d.toFixed(2)} mm.`;
       showResult(2); markDone(2);
     }
 
+    // 3. Spring Balance
     function e3() {
       return shell({
-        id: 3, title: '3. Spring Balance – Weight of a Body',
+        id: 3, title: '3. To find the weight of a given body using Spring Balance',
         aim: 'To find the weight of a body using W = m × g (g = 9.8 m/s²).',
         stageHtml: `<svg viewBox="0 0 280 180" style="width:100%;max-width:260px">
           <rect x="115" y="10" width="50" height="75" rx="6" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
@@ -641,9 +664,9 @@
             <polygon points="118,108 162,108 170,145 110,145" fill="#f59e0b" stroke="#0f172a" stroke-width="2.5"/>
             <text x="140" y="132" text-anchor="middle" font-size="13" font-weight="bold">W = mg</text>
           </g>
-        </svg><div id="e3-st" class="status-pill">Select mass of the object</div>`,
+        </svg><div id="e3-st" class="status-pill">Select the mass of the object</div>`,
         ctrlHtml: `<h3>⚖️ Spring Balance</h3>
-          <div class="s-group"><div class="s-head"><span>Mass (m)</span><span class="s-val" id="e3-mv">0.5 kg</span></div><input id="e3-m" type="range" class="sl" min="0.1" max="2.0" step="0.1" value="0.5" oninput="e3U()"></div>
+          <div class="s-group"><div class="s-head"><span>Mass of object (m)</span><span class="s-val" id="e3-mv">0.5 kg</span></div><input id="e3-m" type="range" class="sl" min="0.1" max="2.0" step="0.1" value="0.5" oninput="e3U()"></div>
           <button class="btn btn-green" onclick="e3C()">🧮 Calculate Weight (W)</button>`
       });
     }
@@ -658,23 +681,24 @@
       const m = +document.getElementById('e3-m').value, w = m * 9.8;
       document.getElementById('e3-st').textContent = `✓ Weight W = ${w.toFixed(2)} N`; document.getElementById('e3-st').className = 'status-pill ok';
       document.getElementById('calc-b-3').innerHTML = `W = m × g = ${m.toFixed(1)} × 9.8 = <b>${w.toFixed(2)} N</b>`;
-      document.getElementById('conc-3').textContent = `The weight of the given object is ${w.toFixed(2)} N.`;
+      document.getElementById('conc-3').textContent = `The weight of the object shown by the spring balance is ${w.toFixed(2)} N.`;
       showResult(3); markDone(3);
     }
 
+    // 4. Archimedes
     function e4() {
       return shell({
-        id: 4, title: '4. Archimedes Principle – Density of a Solid',
-        aim: 'To find the density ρ = m / V of a solid using mass and displaced water volume.',
+        id: 4, title: '4. Archimedes’ Principle – To find the density of a solid',
+        aim: 'To find the density ρ = m / V using the mass m of the solid and volume V of displaced water.',
         stageHtml: `<svg viewBox="0 0 280 160" style="width:100%;max-width:260px">
           <rect x="75" y="35" width="130" height="110" rx="8" fill="#bae6fd" stroke="#0f172a" stroke-width="3"/>
           <path d="M115 115L128 85L158 90L168 122L136 132Z" fill="#64748b" stroke="#0f172a" stroke-width="2.5"/>
-          <text x="140" y="25" text-anchor="middle" font-size="12" font-weight="bold">Water Displacement</text>
-        </svg><div id="e4-st" class="status-pill">Set mass and displaced volume</div>`,
-        ctrlHtml: `<h3>💧 Archimedes Measurements</h3>
+          <text x="140" y="25" text-anchor="middle" font-size="12" font-weight="bold">Archimedes Displacement</text>
+        </svg><div id="e4-st" class="status-pill">Select mass and volume</div>`,
+        ctrlHtml: `<h3>💧 Archimedes Readings</h3>
           <div class="s-group"><div class="s-head"><span>Mass (m)</span><span class="s-val" id="e4-mv">200 g</span></div><input id="e4-m" type="range" class="sl" min="50" max="500" step="10" value="200" oninput="document.getElementById('e4-mv').textContent=this.value+' g'"></div>
-          <div class="s-group"><div class="s-head"><span>Displaced Volume (V)</span><span class="s-val" id="e4-vv">80 cm³</span></div><input id="e4-v" type="range" class="sl" min="20" max="200" step="5" value="80" oninput="document.getElementById('e4-vv').textContent=this.value+' cm³'"></div>
-          <button class="btn btn-green" onclick="e4C()">🧮 Calculate Density</button>`
+          <div class="s-group"><div class="s-head"><span>Displaced Water (V)</span><span class="s-val" id="e4-vv">80 cm³</span></div><input id="e4-v" type="range" class="sl" min="20" max="200" step="5" value="80" oninput="document.getElementById('e4-vv').textContent=this.value+' cm³'"></div>
+          <button class="btn btn-green" onclick="e4C()">🧮 Find Density</button>`
       });
     }
     function e4C() {
@@ -685,39 +709,42 @@
       showResult(4); markDone(4);
     }
 
+    // 5. Anion test
     function e5() {
       return shell({
-        id: 5, title: '5. Identification of Anion (Carbonate / Sulphate)',
-        aim: 'To identify Carbonate or Sulphate anion using dilute HCl and BaCl₂ tests.',
+        id: 5, title: '5. Identification of anions (Carbonate / Sulphate) in a given salt',
+        aim: 'To identify carbonate and sulphate ions using dilute HCl and BaCl₂ tests.',
         stageHtml: `<div style="display:flex;flex-direction:column;align-items:center">
           <div id="e5-tube" style="width:74px;height:140px;border:4px solid #0f172a;border-top:none;border-radius:0 0 36px 36px;background:#e2e8f0;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;transition:background .5s">
             <div id="e5-fx" class="hidden anim-rise" style="font-size:24px;margin-bottom:8px">🫧</div>
           </div>
-        </div><div id="e5-st" class="status-pill">Choose a reagent to test</div>`,
+        </div><div id="e5-st" class="status-pill">Choose a test</div>`,
         ctrlHtml: `<h3>🧪 Anion Test</h3>
-          <button class="btn btn-amber" onclick="e5T('c')">🧪 Add dilute HCl (Effervescence)</button>
+          <button class="btn btn-amber" onclick="e5T('c')">🧪 Add Dilute HCl (Effervescence)</button>
           <button class="btn btn-blue" onclick="e5T('s')">💧 Add BaCl₂ (White Precipitate)</button>`
       });
     }
     function e5T(t) {
-      sfx('click'); const isC = t === 'c';
+      sfx('click');
+      const isC = t === 'c';
       const tube = document.getElementById('e5-tube'), fx = document.getElementById('e5-fx');
       if (isC) { tube.style.background = '#bae6fd'; fx.classList.remove('hidden'); }
       else { tube.style.background = '#f8fafc'; fx.classList.add('hidden'); }
-      document.getElementById('e5-st').textContent = isC ? '✓ CO₂ evolved → Carbonate' : '✓ White precipitate (BaSO₄) → Sulphate';
+      document.getElementById('e5-st').textContent = isC ? '✓ CO₂ gas evolved → Carbonate' : '✓ White precipitate (BaSO₄) → Sulphate';
       document.getElementById('e5-st').className = 'status-pill ok';
-      document.getElementById('calc-b-5').innerHTML = isC ? 'Brisk effervescence with dilute HCl confirms CO₂ gas.' : 'White insoluble precipitate of BaSO₄ is formed with BaCl₂.';
-      document.getElementById('conc-5').textContent = isC ? 'The given salt contains Carbonate (CO₃²⁻) anion.' : 'The given salt contains Sulphate (SO₄²⁻) anion.';
+      document.getElementById('calc-b-5').innerHTML = isC ? 'Brisk effervescence with evolution of CO₂ gas on adding dilute HCl.' : 'Insoluble white precipitate of BaSO₄ is formed on adding BaCl₂.';
+      document.getElementById('conc-5').textContent = isC ? 'The given salt contains carbonate (CO₃²⁻) ion.' : 'The given salt contains sulphate (SO₄²⁻) ion.';
       showResult(5); markDone(5);
     }
 
+    // 6. Neutralization
     function e6() {
       return shell({
-        id: 6, title: '6. Neutralization Reaction (Acid + Base → Salt + Water)',
-        aim: 'To observe pH change during neutralization of HCl with NaOH.',
+        id: 6, title: '6. Neutralization reaction (Acid + Base → Salt + Water)',
+        aim: 'To observe the neutralization of HCl by NaOH using pH values.',
         stageHtml: `<div id="e6-beak" style="width:120px;height:130px;border:4px solid #0f172a;border-top:none;border-radius:0 0 22px 22px;background:#fca5a5;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;transition:background .4s">pH 2</div>
-          <div id="e6-st" class="status-pill">Add NaOH solution</div>`,
-        ctrlHtml: `<h3>⚗️ Titration / Neutralization</h3>
+          <div id="e6-st" class="status-pill">Add NaOH drops</div>`,
+        ctrlHtml: `<h3>⚗️ Neutralization</h3>
           <div class="s-group"><div class="s-head"><span>NaOH Added</span><span class="s-val" id="e6-vv">0 mL (pH 2)</span></div><input id="e6-v" type="range" class="sl" min="0" max="20" step="2" value="0" oninput="e6U()"></div>`
       });
     }
@@ -730,19 +757,20 @@
       beak.style.background = ph < 7 ? '#fca5a5' : (ph === 7 ? '#86efac' : '#93c5fd');
       const st = document.getElementById('e6-st');
       if (v === 10) {
-        st.textContent = '✓ pH = 7 (Neutralization reached!)'; st.className = 'status-pill ok';
+        st.textContent = '✓ pH = 7 (Neutral point reached!)'; st.className = 'status-pill ok';
         document.getElementById('calc-b-6').innerHTML = 'HCl + NaOH → NaCl + H₂O (at equal volume, pH = 7).';
-        document.getElementById('conc-6').textContent = 'Acid reacts with base to form salt and water (Neutralization).';
+        document.getElementById('conc-6').textContent = 'Neutralization reaction forming salt and water from acid and base is confirmed.';
         showResult(6); markDone(6);
       } else {
         st.textContent = ph < 7 ? 'Acidic (pH < 7)' : 'Basic (pH > 7)'; st.className = 'status-pill warn';
       }
     }
 
+    // 7. Boiling point
     function e7() {
       return shell({
-        id: 7, title: '7. Boiling Point of Water (100°C)',
-        aim: 'To determine the boiling point of pure water using a thermometer.',
+        id: 7, title: '7. To determine the boiling point of water (100°C)',
+        aim: 'To determine that water boils at a constant temperature of 100°C.',
         stageHtml: `<div style="width:120px;height:130px;border:4px solid #0f172a;border-top:none;border-radius:0 0 22px 22px;background:#bae6fd;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:22px"><span id="e7-i">🌡️</span><span id="e7-tval">28°C</span></div>
           <div id="e7-st" class="status-pill">Heat the water</div>`,
         ctrlHtml: `<h3>🌡️ Temperature Control</h3>
@@ -755,33 +783,37 @@
       document.getElementById('e7-tval').textContent = t + '°C';
       if (t >= 100) {
         document.getElementById('e7-i').textContent = '♨️';
-        document.getElementById('e7-st').textContent = '✓ Water boils at 100°C'; document.getElementById('e7-st').className = 'status-pill ok';
-        document.getElementById('calc-b-7').innerHTML = 'Temperature remains constant at <b>100°C</b> during boiling.';
-        document.getElementById('conc-7').textContent = 'The boiling point of pure water is 100°C.';
+        document.getElementById('e7-st').textContent = '✓ Water is boiling and turning to steam (100°C)'; document.getElementById('e7-st').className = 'status-pill ok';
+        document.getElementById('calc-b-7').innerHTML = 'While boiling, the temperature remains constant at <b>100°C</b>.';
+        document.getElementById('conc-7').textContent = 'The boiling point of pure water is found to be 100°C.';
         showResult(7); markDone(7);
       }
     }
 
+    // 8. Melting point
     function e8() {
       return shell({
-        id: 8, title: '8. Melting Point of Ice (0°C)',
-        aim: 'To determine the melting point of ice using a thermometer.',
-        stageHtml: `<div style="font-size:64px" id="e8-i">🧊</div><div id="e8-st" class="status-pill">Observe ice melting</div>`,
-        ctrlHtml: `<h3>🧊 Melting Observation</h3><button class="btn btn-blue" onclick="e8Run()">❄️ Check Thermometer</button>`
+        id: 8, title: '8. To determine the melting point of ice (0°C)',
+        aim: 'To determine that the melting point of ice is 0°C.',
+        stageHtml: `<div style="font-size:64px" id="e8-i">🧊</div><div id="e8-st" class="status-pill">Let the ice melt</div>`,
+        ctrlHtml: `<h3>🧊 Temperature Control</h3>
+          <button class="btn btn-blue" onclick="e8Run()">❄️ Observe Thermometer</button>`
       });
     }
     function e8Run() {
-      sfx('chime'); document.getElementById('e8-i').textContent = '💧';
-      document.getElementById('e8-st').textContent = '✓ Constant at 0°C while melting'; document.getElementById('e8-st').className = 'status-pill ok';
-      document.getElementById('calc-b-8').innerHTML = 'Temperature stays constant at <b>0°C</b> until all ice melts into water.';
+      sfx('chime');
+      document.getElementById('e8-i').textContent = '💧';
+      document.getElementById('e8-st').textContent = '✓ Temperature remains 0°C until all ice melts'; document.getElementById('e8-st').className = 'status-pill ok';
+      document.getElementById('calc-b-8').innerHTML = 'While solid ice changes into liquid water, the temperature stays constant at <b>0°C</b>.';
       document.getElementById('conc-8').textContent = 'The melting point of ice is 0°C.';
       showResult(8); markDone(8);
     }
 
+    // 9. Plant & Animal Cell
     function e9() {
       return shell({
-        id: 9, title: '9. Identification of Plant Cell and Animal Cell',
-        aim: 'To distinguish between plant cell and animal cell under a microscope.',
+        id: 9, title: '9. Identification of plant cell and animal cell',
+        aim: 'To identify the differences between a plant cell and an animal cell using a compound microscope.',
         stageHtml: `<div style="width:170px;height:170px;border-radius:50%;border:8px solid #1e293b;background:#f8fafc;display:flex;align-items:center;justify-content:center;font-size:64px" id="e9-i">🔬</div>
           <div id="e9-st" class="status-pill">Select a slide</div>`,
         ctrlHtml: `<h3>🔬 Slide Selection</h3>
@@ -790,34 +822,39 @@
       });
     }
     function e9P(t) {
-      sfx('click'); const isP = t === 'p';
+      sfx('click');
+      const isP = t === 'p';
       document.getElementById('e9-i').textContent = isP ? '🟩' : '🔴';
       document.getElementById('e9-st').textContent = '✓ Identified'; document.getElementById('e9-st').className = 'status-pill ok';
-      document.getElementById('calc-b-9').innerHTML = isP ? 'Plant Cell: Rigid cell wall, chloroplasts, and a large central vacuole are present.' : 'Animal Cell: No cell wall, centrosome is present, vacuoles are small.';
+      document.getElementById('calc-b-9').innerHTML = isP ? 'Plant Cell: Has a rigid cell wall, chloroplasts, and a large central vacuole.' : 'Animal Cell: No cell wall, centrosome is present, and vacuoles are small.';
       document.getElementById('conc-9').textContent = `The given slide is identified as a ${isP ? 'Plant Cell' : 'Animal Cell'}.`;
       showResult(9); markDone(9);
     }
 
+    // 10. Starch test
     function e10() {
       return shell({
-        id: 10, title: '10. Test for Starch in a Leaf (Iodine Test)',
-        aim: 'To prove the presence of starch in a green leaf using iodine solution.',
-        stageHtml: `<div id="e10-i" style="font-size:74px">🍃</div><div id="e10-st" class="status-pill">Add iodine drops to the leaf</div>`,
-        ctrlHtml: `<h3>🍃 Starch Test</h3><button class="btn btn-purple" onclick="e10T()">💧 Add Iodine Solution</button>`
+        id: 10, title: '10. Test for starch in a leaf (Iodine test)',
+        aim: 'To prove that starch is formed in leaves during photosynthesis using the iodine test.',
+        stageHtml: `<div id="e10-i" style="font-size:74px">🍃</div><div id="e10-st" class="status-pill">Add a drop of iodine to the leaf</div>`,
+        ctrlHtml: `<h3>🍃 Starch Test</h3>
+          <button class="btn btn-purple" onclick="e10T()">💧 Add Iodine Solution</button>`
       });
     }
     function e10T() {
-      sfx('chime'); document.getElementById('e10-i').textContent = '🫐';
-      document.getElementById('e10-st').textContent = '✓ Leaf turned blue-black!'; document.getElementById('e10-st').className = 'status-pill ok';
+      sfx('chime');
+      document.getElementById('e10-i').textContent = '🫐';
+      document.getElementById('e10-st').textContent = '✓ The leaf turned blue-black!'; document.getElementById('e10-st').className = 'status-pill ok';
       document.getElementById('calc-b-10').innerHTML = 'Starch reacts with iodine solution to produce a blue-black colour.';
       document.getElementById('conc-10').textContent = 'The presence of starch in the leaf is confirmed.';
       showResult(10); markDone(10);
     }
 
+    // 11. Digestive System
     function e11() {
       return shell({
-        id: 11, title: '11. Human Digestive System',
-        aim: 'To identify the major parts and functions of the human digestive system.',
+        id: 11, title: '11. Human Digestive System (Identify parts)',
+        aim: 'To identify the major parts of the human digestive system.',
         stageHtml: `<div id="e11-i" style="font-size:74px">🫁</div><div id="e11-st" class="status-pill">Select a part</div>`,
         ctrlHtml: `<h3>🍽️ Parts</h3>
           <button class="btn btn-amber" onclick="e11P('s')">Stomach</button>
@@ -828,20 +865,21 @@
     function e11P(p) {
       sfx('click');
       const m = {
-        s: ['Stomach', 'Secretes HCl and pepsin to digest proteins.'],
-        si: ['Small Intestine', 'Site of complete digestion and absorption of nutrients.'],
-        li: ['Large Intestine', 'Absorbs water and removes waste material.']
+        s: ['Stomach', 'Proteins are digested by HCl and pepsin enzymes.'],
+        si: ['Small Intestine', 'Digestion is completed and nutrients are absorbed.'],
+        li: ['Large Intestine', 'Water is absorbed and waste is eliminated.']
       }[p];
       document.getElementById('e11-st').textContent = `✓ ${m[0]}`; document.getElementById('e11-st').className = 'status-pill ok';
       document.getElementById('calc-b-11').innerHTML = `<b>${m[0]}:</b> ${m[1]}`;
-      document.getElementById('conc-11').textContent = `${m[0]} of the human digestive system is identified.`;
+      document.getElementById('conc-11').textContent = `The ${m[0]}, a major part of the human digestive system, is identified.`;
       showResult(11); markDone(11);
     }
 
+    // 12. Kidney & Nephron
     function e12() {
       return shell({
         id: 12, title: '12. Human Kidney and Nephron Structure',
-        aim: 'To identify the human kidney and its functional unit, the nephron.',
+        aim: 'To study the structure of the kidney and its functional unit, the nephron.',
         stageHtml: `<div id="e12-i" style="font-size:74px">🫘</div><div id="e12-st" class="status-pill">Select a model</div>`,
         ctrlHtml: `<h3>🫘 Model Selection</h3>
           <button class="btn btn-red" onclick="e12P('k')">Kidney</button>
@@ -849,10 +887,11 @@
       });
     }
     function e12P(p) {
-      sfx('click'); const isK = p === 'k';
+      sfx('click');
+      const isK = p === 'k';
       document.getElementById('e12-st').textContent = '✓ Identified'; document.getElementById('e12-st').className = 'status-pill ok';
-      document.getElementById('calc-b-12').innerHTML = isK ? '<b>Kidney:</b> Bean-shaped organs that filter blood to form urine.' : '<b>Nephron:</b> Structural and functional unit of kidney (Bowman\'s capsule, glomerulus).';
-      document.getElementById('conc-12').textContent = `The given model is identified as ${isK ? 'Human Kidney' : 'Nephron'}.`;
+      document.getElementById('calc-b-12').innerHTML = isK ? '<b>Kidney:</b> Bean-shaped organs that filter blood and form urine.' : '<b>Nephron:</b> The structural and functional unit of the kidney (Bowman’s capsule, glomerulus).';
+      document.getElementById('conc-12').textContent = `The given model is identified as the ${isK ? 'Human Kidney' : 'Nephron'}.`;
       showResult(12); markDone(12);
     }
 
