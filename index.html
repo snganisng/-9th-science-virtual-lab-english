@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="color-scheme" content="only light">
+  <style>:root{color-scheme:only light}html{background:#f1f5f9}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S. Nagoorgani – Class 9 Science Virtual Lab (English Medium)</title>
+  <meta name="theme-color" content="#07152f">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --lab-bg: #fffdf5;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #1e293b;
+      --blue: #0284c7;
+      --indigo: #4338ca;
+      --green: #15803d;
+      --amber: #d97706;
+      --red: #dc2626;
+      --purple: #7e22ce;
+      --rose: #be123c;
+      --shadow: 0 5px 0 #1e293b;
+      --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100vh; font-family: var(--font); background: var(--bg);
+      color: var(--ink); line-height: 1.5; overflow-x: hidden;
+    }
+    body {
+      display: flex; flex-direction: column;
+      background-image: radial-gradient(rgba(15,23,42,0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: linear-gradient(105deg, #07152f, #172554 58%, #164e63);
+      color: #fff; border-bottom: 4px solid #fbbf24;
+      padding: 10px 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .topbar-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-badge {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #4338ca);
+      border: 2px solid #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 24px; box-shadow: 0 3px 0 #020617;
+    }
+    .brand h1 { font-size: clamp(15px, 2.4vw, 20px); font-weight: 800; color: #fde047; line-height: 1.2; }
+    .brand p { font-size: 11px; color: #cbd5e1; }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .tbtn {
+      font-family: var(--font); font-size: 12px; font-weight: 800;
+      padding: 7px 12px; border-radius: 10px; border: 2px solid #fff;
+      background: #334155; color: #fff; cursor: pointer;
+    }
+    .tbtn:hover { background: #475569; }
+    .prog-pill {
+      background: #15803d; border: 2px solid #86efac; color: #fff;
+      font-size: 12px; font-weight: 800; padding: 6px 12px; border-radius: 999px;
+    }
+
+    main#app { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 18px 14px 36px; }
+
+    .hero {
+      background: radial-gradient(circle at 10% 0%, #dbeafe, transparent 38%), linear-gradient(135deg, #fff, #ecfeff 55%, #eef2ff);
+      border: 3px solid #0f2a50; border-radius: 22px; padding: 22px 18px;
+      text-align: center; box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+    .hero h2 { font-size: clamp(20px, 3vw, 28px); font-weight: 900; margin-bottom: 6px; color: #102a56; }
+    .hero p { font-size: 14px; color: var(--muted); max-width: 780px; margin: 0 auto 14px; }
+    .pbar-wrap {
+      max-width: 460px; height: 18px; margin: 0 auto 14px;
+      background: #e2e8f0; border: 2px solid var(--border); border-radius: 999px; overflow: hidden;
+    }
+    .pbar-fill { height: 100%; background: linear-gradient(90deg, #0284c7, #16a34a, #f59e0b); transition: width 0.4s ease; }
+
+    .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .pill {
+      font-family: var(--font); font-size: 13px; font-weight: 800;
+      padding: 8px 14px; border-radius: 999px; border: 2.5px solid var(--border);
+      background: #fff; cursor: pointer; box-shadow: 0 3px 0 var(--border);
+    }
+    .pill.active { background: #4338ca; color: #fff; }
+
+    .gani-tools { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px auto 4px; }
+    .gani-tools button {
+      font-family: inherit; border: 2px solid #102a56; border-radius: 12px;
+      padding: 8px 13px; font-weight: 800; background: #fff; color: #102a56;
+      cursor: pointer; box-shadow: 0 3px 0 #102a56;
+    }
+    .gani-tools button.primary { background: #0e7490; color: #fff; border-color: #083344; }
+    .gani-search {
+      display: block; width: min(100%, 540px); margin: 14px auto 0;
+      padding: 11px 15px; border: 2px solid #64748b; border-radius: 14px;
+      font: inherit; background: #fff; color: #0f172a;
+    }
+
+    .gani-panel {
+      background: #fff; border: 2px solid #cbd5e1; border-radius: 18px;
+      padding: 14px 16px; margin: 14px 0 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.08);
+    }
+    .gani-panel h3 { font-size: 16px; margin-bottom: 8px; color: #0e3a66; }
+    .gani-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .gani-stat { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 13px; padding: 10px; text-align: center; }
+    .gani-stat strong { display: block; font-size: 22px; color: #1d4ed8; }
+    .gani-stat span { font-size: 11px; color: #334155; font-weight: 700; }
+
+    .sub-sec { margin-bottom: 26px; }
+    .sub-head {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+      padding-bottom: 6px; border-bottom: 3px solid var(--border);
+    }
+    .sub-icon {
+      width: 38px; height: 38px; border-radius: 10px; border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 20px; color: #fff;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 14px; }
+    .card {
+      font-family: var(--font); text-align: left; background: #fff;
+      border: 3px solid var(--border); border-radius: 18px; padding: 15px;
+      box-shadow: var(--shadow); cursor: pointer; display: flex; flex-direction: column; gap: 10px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 9px 0 var(--border); background: #fffef2; }
+    .card.done { border-color: var(--green); background: #f0fdf4; box-shadow: 0 5px 0 var(--green); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .c-emoji {
+      width: 48px; height: 48px; border-radius: 14px; border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 26px;
+    }
+    .badge-num { background: #0f172a; color: #fde047; font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 8px; }
+    .badge-done {
+      background: #dcfce7; color: #166534; border: 1.5px solid #16a34a;
+      font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 8px; margin-left: 4px;
+    }
+    .card h4 { font-size: 14px; font-weight: 800; line-height: 1.35; }
+    .card-cta { margin-top: auto; font-size: 12px; font-weight: 800; color: #0284c7; }
+    .gani-card-hidden { display: none !important; }
+
+    .c-physics { background: #0284c7; }
+    .c-chemistry { background: #7e22ce; }
+    .c-botany { background: #15803d; }
+    .c-zoology { background: #be123c; }
+
+    .exp-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .btn {
+      font-family: var(--font); font-size: 13px; font-weight: 800;
+      padding: 9px 14px; border-radius: 12px; border: 2.5px solid var(--border);
+      background: #fff; color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 #0f172a;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(0.95); }
+    .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #0f172a; }
+    .btn-blue { background: #0284c7; color: #fff; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-amber { background: #f59e0b; color: #0f172a; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .btn-purple { background: #7e22ce; color: #fff; }
+
+    .exp-shell { background: var(--lab-bg); border: 3px solid var(--border); border-radius: 22px; padding: 18px; box-shadow: var(--shadow); }
+    .exp-title { font-size: clamp(18px, 2.5vw, 24px); font-weight: 900; margin-top: 6px; }
+
+    .lab-card {
+      background: #fff; color: #0f172a; border: 2.5px solid #0f766e;
+      border-radius: 16px; padding: 15px; margin: 14px 0; box-shadow: 0 6px 0 #0f766e44;
+    }
+    .lab-card h3 { margin: 0 0 8px; color: #0f766e; font-size: 16px; }
+    .lab-off { display: none !important; }
+    .lab-next {
+      margin: 12px 0 4px; padding: 11px 18px; border: 0; border-radius: 10px;
+      background: #0f766e; color: #fff; font: bold 14px var(--font);
+      box-shadow: 0 4px 0 #134e4a; cursor: pointer;
+    }
+    .lab-next:active { transform: translateY(3px); box-shadow: 0 1px 0 #134e4a; }
+    .shelf, .tray {
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+      padding: 14px; border-radius: 12px; min-height: 96px; perspective: 600px;
+    }
+    .shelf { background: linear-gradient(#e2e8f0, #cbd5e1); border-bottom: 12px solid #92400e; }
+    .tray {
+      background: repeating-linear-gradient(95deg, #b7793e 0 22px, #a96c34 22px 44px);
+      margin-top: 12px; border-bottom: 14px solid #6b3f17;
+    }
+    .obj {
+      width: 116px; min-height: 92px; padding: 8px 6px; border: 2px solid #334155;
+      border-radius: 12px; background: linear-gradient(145deg, #fff, #e2e8f0);
+      color: #0f172a; box-shadow: 4px 7px 0 #47556966; transform: rotateX(10deg);
+      font-family: var(--font); font-weight: 800; font-size: 11.5px; line-height: 1.3;
+      cursor: pointer; transition: transform .15s;
+    }
+    .obj:active { transform: scale(0.95); }
+    .lab-log { margin: 8px 0 0; padding-left: 22px; font-size: 13px; font-weight: 700; color: #1e293b; }
+
+    .split { display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; margin: 14px 0; }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+
+    .stage {
+      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+      border: 3px solid var(--border); border-radius: 18px; padding: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 290px; position: relative; box-shadow: 0 10px 0 #6b3f1744, inset 0 4px 12px rgba(15,23,42,0.08);
+    }
+    .controls {
+      background: #f8fafc; border: 3px solid var(--border); border-radius: 18px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .controls h3 { font-size: 14px; font-weight: 900; border-bottom: 2px solid #cbd5e1; padding-bottom: 6px; }
+    .status-pill {
+      margin-top: 12px; padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+      background: #e0f2fe; color: #075985; border: 2px solid #0284c7; text-align: center;
+    }
+    .status-pill.ok { background: #dcfce7; color: #166534; border-color: #16a34a; }
+    .status-pill.warn { background: #fef3c7; color: #92400e; border-color: #d97706; }
+
+    .s-group { background: #fff; border: 2px solid var(--border); border-radius: 12px; padding: 9px 11px; }
+    .s-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; margin-bottom: 5px; }
+    .s-val { font-family: 'Courier New', monospace; font-weight: 900; color: #4338ca; background: #eef2ff; border: 1.5px solid #a5b4fc; padding: 1px 7px; border-radius: 6px; }
+    input[type="range"].sl { width: 100%; accent-color: #0284c7; cursor: pointer; }
+
+    .calc-box { background: #eff6ff; border: 2.5px solid #0284c7; border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; font-size: 13px; }
+    .calc-box h3 { font-size: 14px; font-weight: 900; color: #0369a1; margin-bottom: 4px; }
+    .conc-box { background: #f0fdf4; border: 3px solid #15803d; border-radius: 14px; padding: 12px 14px; }
+    .conc-box h3 { font-size: 14px; font-weight: 900; color: #166534; margin-bottom: 4px; }
+    .conc-box p { font-size: 14px; font-weight: 700; color: #14532d; }
+
+    @keyframes rise {
+      0% { transform: translateY(0); opacity: 0.95; }
+      100% { transform: translateY(-70px); opacity: 0; }
+    }
+    .anim-rise { animation: rise 1.5s infinite ease-in; }
+
+    #toast {
+      position: fixed; bottom: 56px; right: 14px; z-index: 999;
+      background: #0f172a; color: #fde047; border: 3px solid #22c55e;
+      border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 800; display: none;
+    }
+    footer.gani-footer {
+      margin-top: auto; background: #07152f; color: #dbeafe;
+      border-top: 4px solid #f59e0b; padding: 14px 16px; text-align: center; font-size: 13px; font-weight: 700;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .hidden { display: none !important; }
+    @media print { .topbar, .gani-tools, .filters, .gani-search, .gani-footer, #toast { display: none !important; } body { background: #fff; } }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="goHome()">
+        <div class="brand-badge">🔬</div>
+        <div>
+          <h1>S. Nagoorgani – Class 9 Science Virtual Lab</h1>
+          <p>3D-Style Interactive Practical Guide &bull; 12 Experiments</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="tbtn" onclick="goHome()">🏠 Home</button>
+        <button class="tbtn" id="soundBtn" onclick="toggleSound()">🔊 Sound: ON</button>
+        <div class="prog-pill" id="progPill">🏆 0 / 12 Done</div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+  <div id="toast"></div>
+
+  <footer class="gani-footer">
+    © S. Nagoorgani • Class 9 English Medium Science Virtual Lab • Learn, Experiment, Achieve
+  </footer>
+
+  <script>
+    let soundOn = true, audioCtx = null;
+    function getAudio() {
+      if (!soundOn) return null;
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+    function sfx(type) {
+      const ctx = getAudio(); if (!ctx) return;
+      try {
+        const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+        o.connect(g); g.connect(ctx.destination);
+        if (type === 'click') {
+          o.type = 'triangle'; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(260, t + 0.06);
+          g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.07); o.start(t); o.stop(t + 0.07);
+        } else if (type === 'chime') {
+          o.type = 'triangle'; o.frequency.setValueAtTime(523.25, t); o.frequency.setValueAtTime(659.25, t + 0.09); o.frequency.setValueAtTime(783.99, t + 0.18);
+          g.gain.setValueAtTime(0.09, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.36); o.start(t); o.stop(t + 0.38);
+        } else {
+          o.type = 'sine'; o.frequency.setValueAtTime(440, t); o.frequency.exponentialRampToValueAtTime(660, t + 0.05);
+          g.gain.setValueAtTime(0.06, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.06); o.start(t); o.stop(t + 0.06);
+        }
+      } catch (e) {}
+    }
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundBtn').textContent = soundOn ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+      if (soundOn) sfx('click');
+    }
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.style.display = 'block';
+      clearTimeout(el._t); el._t = setTimeout(() => { el.style.display = 'none'; }, 2800);
+    }
+
+    const TOTAL = 12;
+    let doneSet = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem('tn9_lab_en_v1') || '[]');
+      if (Array.isArray(saved)) doneSet = new Set(saved);
+    } catch (e) {}
+    let activeFilter = 'all';
+
+    function updateProg() {
+      const el = document.getElementById('progPill');
+      if (el) el.textContent = `🏆 ${doneSet.size} / ${TOTAL} Done`;
+      const d = document.getElementById('gani-done'), l = document.getElementById('gani-left'), p = document.getElementById('gani-percent');
+      if (d) d.textContent = doneSet.size;
+      if (l) l.textContent = TOTAL - doneSet.size;
+      if (p) p.textContent = Math.round((doneSet.size / TOTAL) * 100) + '%';
+    }
+    function markDone(id) {
+      if (!doneSet.has(id)) {
+        doneSet.add(id);
+        try { localStorage.setItem('tn9_lab_en_v1', JSON.stringify(Array.from(doneSet))); } catch (e) {}
+        updateProg();
+      }
+      sfx('chime'); toast(`Experiment ${id} completed successfully! ✓`);
+      const b = document.getElementById('done-btn-' + id);
+      if (b) { b.textContent = '✓ Done'; b.className = 'btn btn-green'; }
+    }
+
+    const K = 'stroke="#1e293b" stroke-width="2"';
+    const R = (x,y,w,h,f,r=2) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${K}/>`;
+    const C = (x,y,r,f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${K}/>`;
+    const P = (d,f='none') => `<path d="${d}" fill="${f}" ${K} stroke-linejoin="round"/>`;
+    const T = (x,y,t,z=10) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="bold" fill="#0f172a">${t}</text>`;
+
+    const ART = {
+      vernier: R(4,24,56,12,'#cbd5e1')+R(10,16,8,34,'#94a3b8')+R(22,16,8,34,'#64748b')+P('M10 30h44')+T(32,56,'Vernier',9),
+      sphere: C(32,32,20,'#60a5fa')+P('M20 20Q32 10 42 22'),
+      gauge: P('M24 14H10Q4 14 4 30Q4 50 22 50H28V40H18Q14 40 14 30V26H24Z','#94a3b8')+R(24,16,22,12,'#e2e8f0')+R(46,11,14,22,'#64748b'),
+      wire: P('M6 48C14 10 26 10 26 48S42 10 58 24'),
+      spring: R(22,6,20,10,'#334155')+P('M32 16v8l-6 4 12 4-12 4 12 4-6 4v8')+R(18,52,28,8,'#f59e0b'),
+      weight: P('M20 24H44L50 56H14Z','#d97706')+C(32,18,5,'#d97706')+T(32,45,'W',13),
+      beaker: R(16,30,32,26,'#7dd3fc',3)+P('M12 10L16 12V54Q16 58 20 58H44Q48 58 48 54V10'),
+      stone: P('M14 44L22 22L44 26L52 46L34 54Z','#64748b'),
+      tube: P('M24 8V48a8 8 0 0 0 16 0V8','#e0f2fe')+P('M24 34V48a8 8 0 0 0 16 0V34Z','#93c5fd')+P('M20 8H44'),
+      hcl: R(24,8,16,8,'#dc2626')+P('M24 16L16 28V56H48V28L40 16Z','#fecaca')+R(20,34,24,14,'#fff')+T(32,44,'HCl',9),
+      naoh: R(24,8,16,8,'#0284c7')+P('M24 16L16 28V56H48V28L40 16Z','#bae6fd')+R(20,34,24,14,'#fff')+T(32,44,'NaOH',8),
+      bacl2: R(24,8,16,8,'#7e22ce')+P('M24 16L16 28V56H48V28L40 16Z','#e9d5ff')+R(20,34,24,14,'#fff')+T(32,44,'BaCl₂',8),
+      thermo: P('M27 6a5 5 0 0 1 10 0V42a11 11 0 1 1-10 0Z','#fff')+C(32,51,7,'#dc2626')+R(30,22,4,26,'#dc2626'),
+      lamp: P('M32 4Q46 20 32 30Q18 20 32 4Z','#f97316')+P('M22 38H42L52 54Q54 60 44 60H20Q10 60 12 54Z','#64748b'),
+      ice: R(14,22,22,22,'#e0f2fe',4)+R(28,16,22,22,'#bae6fd',4),
+      scope: R(12,54,42,7,'#334155')+P('M42 54Q58 34 40 16','none')+P('M20 6L30 4L38 30L28 33Z','#475569')+R(14,40,30,5,'#94a3b8'),
+      slide: R(4,22,56,20,'#e0f2fe')+C(32,32,7,'#22c55e')+T(14,35,'S',9),
+      leaf: P('M10 46Q32 4 54 18Q42 50 10 46Z','#16a34a')+P('M12 44L48 20'),
+      iodine: R(24,8,16,8,'#78350f')+P('M24 16L16 28V56H48V28L40 16Z','#d97706')+T(32,44,'I₂',10),
+      stomach: P('M24 8V22Q10 34 22 48Q40 58 48 40Q52 24 34 22V8Z','#fb7185'),
+      kidney: P('M28 10C8 10 8 54 28 54C38 54 34 40 34 32C34 24 38 10 28 10Z','#dc2626')
+    };
+
+    const KIT = [
+      [['Vernier Caliper','vernier'],['Sphere','sphere']],
+      [['Screw Gauge','gauge'],['Thin Wire','wire']],
+      [['Spring Balance','spring'],['Weight','weight']],
+      [['Beaker & Water','beaker'],['Solid (Stone)','stone']],
+      [['Test Tube','tube'],['Dilute HCl','hcl'],['BaCl₂ Solution','bacl2']],
+      [['HCl Solution','hcl'],['NaOH Solution','naoh'],['Beaker','beaker']],
+      [['Beaker & Water','beaker'],['Thermometer','thermo'],['Spirit Lamp','lamp']],
+      [['Ice Cubes','ice'],['Beaker','beaker'],['Thermometer','thermo']],
+      [['Microscope','scope'],['Cell Slide','slide']],
+      [['Green Leaf','leaf'],['Iodine Solution','iodine'],['Test Tube','tube']],
+      [['Digestive Model','stomach']],
+      [['Kidney Model','kidney']]
+    ];
+
+    const svg = k => `<svg viewBox="0 0 64 64" width="56" height="56" style="display:block;margin:0 auto 4px">${ART[k] || ART.beaker}</svg>`;
+
+    const SUBJECTS = [
+      { id: 'physics', name: 'Physics', full: 'Physics', icon: '⚡', cls: 'c-physics' },
+      { id: 'chemistry', name: 'Chemistry', full: 'Chemistry', icon: '🧪', cls: 'c-chemistry' },
+      { id: 'botany', name: 'Botany', full: 'Bio - Botany', icon: '🌿', cls: 'c-botany' },
+      { id: 'zoology', name: 'Zoology', full: 'Bio - Zoology', icon: '🫀', cls: 'c-zoology' }
+    ];
+
+    const EXPS = [
+      { id: 1, subject: 'physics', icon: '📏', title: 'To find the diameter and volume of a sphere using Vernier Caliper' },
+      { id: 2, subject: 'physics', icon: '🔩', title: 'To find the diameter of a thin wire using Screw Gauge' },
+      { id: 3, subject: 'physics', icon: '⚖️', title: 'To find the weight of a body using a Spring Balance' },
+      { id: 4, subject: 'physics', icon: '💧', title: 'Archimedes Principle – To find the density of a solid' },
+      { id: 5, subject: 'chemistry', icon: '🧪', title: 'Identification of Anion in the given salt (Carbonate / Sulphate)' },
+      { id: 6, subject: 'chemistry', icon: '⚗️', title: 'Neutralization Reaction (Acid + Base → Salt + Water)' },
+      { id: 7, subject: 'chemistry', icon: '🌡️', title: 'To determine the boiling point of water (100°C)' },
+      { id: 8, subject: 'chemistry', icon: '🧊', title: 'To determine the melting point of ice (0°C)' },
+      { id: 9, subject: 'botany', icon: '🔬', title: 'Identification of Plant Cell and Animal Cell' },
+      { id: 10, subject: 'botany', icon: '🍃', title: 'Test for Starch in a Leaf (Iodine Test)' },
+      { id: 11, subject: 'zoology', icon: '🫁', title: 'Human Digestive System (Identify Parts)' },
+      { id: 12, subject: 'zoology', icon: '🫘', title: 'Human Kidney and Nephron Structure' }
+    ];
+
+    function setFilter(f) { activeFilter = f; sfx('click'); goHome(false); }
+
+    function goHome(play = true) {
+      if (play) sfx('click');
+      const pct = Math.round((doneSet.size / TOTAL) * 100);
+      let pills = `<button class="pill ${activeFilter === 'all' ? 'active' : ''}" onclick="setFilter('all')">All (${TOTAL})</button>`;
+      SUBJECTS.forEach(s => {
+        const cnt = EXPS.filter(e => e.subject === s.id).length;
+        pills += `<button class="pill ${activeFilter === s.id ? 'active' : ''}" onclick="setFilter('${s.id}')">${s.icon} ${s.name} (${cnt})</button>`;
+      });
+
+      let html = `
+        <section class="hero">
+          <h2>🎓 S. Nagoorgani's Class 9 Science Virtual Lab</h2>
+          <p>Pick up apparatus from the 3D shelf, place them on the lab tray, perform the experiment, and view calculations & conclusions.</p>
+          <div class="pbar-wrap"><div class="pbar-fill" style="width:${pct}%"></div></div>
+          <div class="filters">${pills}</div>
+          <div class="gani-tools">
+            <button class="primary" onclick="document.getElementById('gani-dashboard').scrollIntoView({behavior:'smooth'})">📊 My Progress</button>
+            <button onclick="openCert()">🏅 Certificate</button>
+            <button onclick="window.print()">🖨️ Print</button>
+          </div>
+          <input class="gani-search" id="gani-search" placeholder="🔎 Search experiments / subjects…" oninput="filterSearch(this.value)">
+        </section>
+        <section class="gani-panel" id="gani-dashboard">
+          <h3>🌟 Learning Progress</h3>
+          <div class="gani-stats">
+            <div class="gani-stat"><strong id="gani-done">${doneSet.size}</strong><span>Completed</span></div>
+            <div class="gani-stat"><strong id="gani-left">${TOTAL - doneSet.size}</strong><span>Remaining</span></div>
+            <div class="gani-stat"><strong id="gani-percent">${pct}%</strong><span>Progress</span></div>
+          </div>
+        </section>
+      `;
+
+      const listSubs = activeFilter === 'all' ? SUBJECTS : SUBJECTS.filter(s => s.id === activeFilter);
+      listSubs.forEach(sub => {
+        const items = EXPS.filter(e => e.subject === sub.id);
+        html += `<div class="sub-sec"><div class="sub-head"><div class="sub-icon ${sub.cls}">${sub.icon}</div><h3>${sub.full}</h3></div><div class="grid">`;
+        items.forEach(exp => {
+          const isDone = doneSet.has(exp.id);
+          html += `
+            <button class="card ${isDone ? 'done' : ''}" onclick="openExp(${exp.id})">
+              <div class="card-top">
+                <div class="c-emoji ${sub.cls}">${exp.icon}</div>
+                <div><span class="badge-num">#${exp.id}</span>${isDone ? '<span class="badge-done">✓ Done</span>' : ''}</div>
+              </div>
+              <h4>${exp.title}</h4>
+              <div class="card-cta">Start Experiment &rarr;</div>
+            </button>
+          `;
+        });
+        html += `</div></div>`;
+      });
+
+      document.getElementById('app').innerHTML = html;
+      updateProg();
+      if (play) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterSearch(q) {
+      q = q.trim().toLowerCase();
+      document.querySelectorAll('.card').forEach(c => c.classList.toggle('gani-card-hidden', !!q && !c.innerText.toLowerCase().includes(q)));
+      document.querySelectorAll('.sub-sec').forEach(sec => {
+        const cards = [...sec.querySelectorAll('.card')];
+        sec.classList.toggle('gani-card-hidden', cards.length > 0 && cards.every(c => c.classList.contains('gani-card-hidden')));
+      });
+    }
+
+    function openCert() {
+      if (doneSet.size < TOTAL) { alert(`Please complete all ${TOTAL} experiments to get the certificate. Currently ${doneSet.size}/${TOTAL} completed.`); return; }
+      const w = window.open('', '_blank'); if (!w) { alert('Please allow pop-ups.'); return; }
+      w.document.write(`<!doctype html><html lang="en"><meta charset="utf-8"><title>Class 9 Science Certificate</title><style>body{font-family:serif;padding:30px;text-align:center;color:#102a56}.paper{border:12px double #b7791f;padding:50px}</style><div class="paper"><h1>🏅 Certificate of Completion</h1><h2>Class 9 Science Virtual Lab</h2><p>Awarded for successfully completing all <b>12 experiments</b> in <b>S. Nagoorgani's</b> Virtual Science Lab.</p><p>Date: ${new Date().toLocaleDateString('en-IN')}</p><button onclick="print()">Print / PDF</button></div></html>`);
+      w.document.close();
+    }
+
+    function shell(cfg) {
+      const isDone = doneSet.has(cfg.id);
+      const items = KIT[cfg.id - 1] || [['Apparatus','beaker']];
+      const shelfBtns = items.map(([n, k]) => `<button type="button" class="obj" data-name="${n}" onclick="takeTool(this, ${cfg.id}, ${items.length})">${svg(k)}${n}</button>`).join('');
+
+      return `
+        <div class="exp-nav">
+          <button class="btn" onclick="goHome()">← Home</button>
+          <div class="row">
+            <button class="btn btn-amber" onclick="openExp(${cfg.id})">↺ Reset</button>
+            <button id="done-btn-${cfg.id}" class="btn ${isDone ? 'btn-green' : ''}" onclick="markDone(${cfg.id})">${isDone ? '✓ Done' : 'Mark as Done'}</button>
+          </div>
+        </div>
+        <div class="exp-shell">
+          <span class="badge-num">Experiment #${cfg.id}</span>
+          <h2 class="exp-title">${cfg.title}</h2>
+
+          <section class="lab-card" id="aim-box-${cfg.id}">
+            <h3>🎯 Aim</h3>
+            <p style="font-size:14px;font-weight:700">${cfg.aim}</p>
+            <button type="button" class="lab-next" onclick="showStep('kit-box-${cfg.id}', this)">Next: Pick Apparatus 🧰</button>
+          </section>
+
+          <section class="lab-card lab-off" id="kit-box-${cfg.id}">
+            <h3>🧰 Required Apparatus (Tap each item to place on the lab tray)</h3>
+            <div class="shelf" id="shelf-${cfg.id}">${shelfBtns}</div>
+            <div class="tray" id="tray-${cfg.id}"></div>
+            <button type="button" class="lab-next lab-off" id="start-btn-${cfg.id}" onclick="showStep('split-${cfg.id}', this)">Next: Start Experiment 🧪</button>
+          </section>
+
+          <div class="split lab-off" id="split-${cfg.id}">
+            <div class="stage">${cfg.stageHtml}</div>
+            <div class="controls">${cfg.ctrlHtml}</div>
+          </div>
+
+          <section class="lab-card lab-off" id="log-box-${cfg.id}">
+            <h3>📝 Apparatus Placed</h3>
+            <ol class="lab-log" id="log-list-${cfg.id}"></ol>
+          </section>
+
+          <div class="calc-box lab-off" id="calc-wrap-${cfg.id}">
+            <h3>🧮 Calculation / Observation</h3>
+            <div id="calc-b-${cfg.id}">Details will appear here after performing the experiment.</div>
+          </div>
+          <div class="conc-box lab-off" id="conc-wrap-${cfg.id}">
+            <h3>✅ Conclusion</h3>
+            <p id="conc-${cfg.id}">Conclusion not calculated yet.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function showStep(targetId, btn) {
+      sfx('click'); if (btn) btn.remove();
+      const el = document.getElementById(targetId);
+      if (el) { el.classList.remove('lab-off'); setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); }
+    }
+    function takeTool(btn, id, total) {
+      const shelf = document.getElementById('shelf-' + id), tray = document.getElementById('tray-' + id);
+      const logBox = document.getElementById('log-box-' + id), logList = document.getElementById('log-list-' + id);
+      if (btn.parentNode !== shelf) return;
+      sfx('click'); tray.appendChild(btn); logBox.classList.remove('lab-off');
+      const li = document.createElement('li'); li.textContent = btn.getAttribute('data-name') + ' placed on the lab tray';
+      logList.appendChild(li);
+      if (tray.children.length === total) document.getElementById('start-btn-' + id).classList.remove('lab-off');
+    }
+    function showResult(id) {
+      document.getElementById('calc-wrap-' + id).classList.remove('lab-off');
+      document.getElementById('conc-wrap-' + id).classList.remove('lab-off');
+    }
+    function openExp(id) {
+      sfx('click');
+      const map = { 1: e1, 2: e2, 3: e3, 4: e4, 5: e5, 6: e6, 7: e7, 8: e8, 9: e9, 10: e10, 11: e11, 12: e12 };
+      document.getElementById('app').innerHTML = map[id]();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function e1() {
+      return shell({
+        id: 1, title: '1. Vernier Caliper – Diameter and Volume of a Sphere',
+        aim: 'To find the diameter d = MSR + (VSC × LC) and volume of a sphere using Vernier Caliper (LC = 0.01 cm).',
+        stageHtml: `<svg viewBox="0 0 360 150" style="width:100%;max-width:340px">
+          <rect x="20" y="65" width="320" height="22" rx="4" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.5"/>
+          <rect x="45" y="35" width="22" height="82" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/>
+          <rect id="e1-jaw" x="115" y="35" width="22" height="82" fill="#64748b" stroke="#0f172a" stroke-width="2"/>
+          <circle id="e1-ball" cx="91" cy="96" r="24" fill="#38bdf8" stroke="#0f172a" stroke-width="2.5"/>
+          <text x="180" y="25" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Vernier Caliper (LC = 0.01 cm)</text>
+        </svg><div id="e1-st" class="status-pill">Adjust MSR and VSC sliders</div>`,
+        ctrlHtml: `<h3>📏 Vernier Readings</h3>
+          <div class="s-group"><div class="s-head"><span>Main Scale Reading (MSR)</span><span class="s-val" id="e1-mv">2.4 cm</span></div><input id="e1-m" type="range" class="sl" min="1" max="5" step="0.1" value="2.4" oninput="e1U()"></div>
+          <div class="s-group"><div class="s-head"><span>Vernier Scale Coincidence (VSC)</span><span class="s-val" id="e1-vv">6</span></div><input id="e1-v" type="range" class="sl" min="0" max="9" step="1" value="6" oninput="e1U()"></div>
+          <button class="btn btn-green" onclick="e1C()">🧮 Calculate Diameter & Volume</button>`
+      });
+    }
+    function e1U() {
+      const m = +document.getElementById('e1-m').value;
+      document.getElementById('e1-mv').textContent = m.toFixed(1) + ' cm';
+      document.getElementById('e1-vv').textContent = document.getElementById('e1-v').value;
+      const x = 80 + m * 16;
+      document.getElementById('e1-jaw').setAttribute('x', x);
+      document.getElementById('e1-ball').setAttribute('cx', (67 + x) / 2);
+      document.getElementById('e1-ball').setAttribute('r', Math.max(12, (x - 67) / 2));
+    }
+    function e1C() {
+      const m = +document.getElementById('e1-m').value, v = +document.getElementById('e1-v').value;
+      const d = m + v * 0.01, r = d / 2, vol = (4 / 3) * Math.PI * Math.pow(r, 3);
+      document.getElementById('e1-st').textContent = `✓ Diameter d = ${d.toFixed(2)} cm`; document.getElementById('e1-st').className = 'status-pill ok';
+      document.getElementById('calc-b-1').innerHTML = `d = MSR + (VSC × LC) = ${m.toFixed(1)} + (${v} × 0.01) = <b>${d.toFixed(2)} cm</b><br>Radius r = ${r.toFixed(3)} cm | Volume V = (4/3)πr³ = <b>${vol.toFixed(2)} cm³</b>`;
+      document.getElementById('conc-1').textContent = `The diameter of the sphere is ${d.toFixed(2)} cm and its volume is ${vol.toFixed(2)} cm³.`;
+      showResult(1); markDone(1);
+    }
+
+    function e2() {
+      return shell({
+        id: 2, title: '2. Screw Gauge – Diameter of a Thin Wire',
+        aim: 'To find the diameter of a thin wire using Screw Gauge (LC = 0.01 mm).',
+        stageHtml: `<svg viewBox="0 0 360 150" style="width:100%;max-width:340px">
+          <path d="M90 35H45Q20 35 20 75Q20 115 45 115H90V92H52Q42 92 42 75Q42 58 52 58H90Z" fill="#94a3b8" stroke="#0f172a" stroke-width="2.5"/>
+          <rect x="90" y="60" width="90" height="30" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+          <rect x="180" y="52" width="110" height="46" rx="4" fill="#64748b" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="90" y1="75" x2="180" y2="75" stroke="#0f172a" stroke-width="2"/>
+          <text x="180" y="25" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Screw Gauge (LC = 0.01 mm)</text>
+        </svg><div id="e2-st" class="status-pill">Adjust PSR and HSC sliders</div>`,
+        ctrlHtml: `<h3>🔩 Screw Gauge Readings</h3>
+          <div class="s-group"><div class="s-head"><span>Pitch Scale Reading (PSR)</span><span class="s-val" id="e2-pv">1 mm</span></div><input id="e2-p" type="range" class="sl" min="0" max="5" step="1" value="1" oninput="e2U()"></div>
+          <div class="s-group"><div class="s-head"><span>Head Scale Coincidence (HSC)</span><span class="s-val" id="e2-hv">45</span></div><input id="e2-h" type="range" class="sl" min="0" max="99" step="1" value="45" oninput="e2U()"></div>
+          <button class="btn btn-green" onclick="e2C()">🧮 Calculate Diameter</button>`
+      });
+    }
+    function e2U() {
+      document.getElementById('e2-pv').textContent = document.getElementById('e2-p').value + ' mm';
+      document.getElementById('e2-hv').textContent = document.getElementById('e2-h').value;
+    }
+    function e2C() {
+      const p = +document.getElementById('e2-p').value, h = +document.getElementById('e2-h').value, d = p + h * 0.01;
+      document.getElementById('e2-st').textContent = `✓ Diameter d = ${d.toFixed(2)} mm`; document.getElementById('e2-st').className = 'status-pill ok';
+      document.getElementById('calc-b-2').innerHTML = `d = PSR + (HSC × LC) = ${p} + (${h} × 0.01) = <b>${d.toFixed(2)} mm</b>`;
+      document.getElementById('conc-2').textContent = `The diameter of the given thin wire is ${d.toFixed(2)} mm.`;
+      showResult(2); markDone(2);
+    }
+
+    function e3() {
+      return shell({
+        id: 3, title: '3. Spring Balance – Weight of a Body',
+        aim: 'To find the weight of a body using W = m × g (g = 9.8 m/s²).',
+        stageHtml: `<svg viewBox="0 0 280 180" style="width:100%;max-width:260px">
+          <rect x="115" y="10" width="50" height="75" rx="6" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
+          <path d="M140 20v10l-10 5 20 6-20 6 20 6-10 5v10" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+          <line id="e3-l" x1="140" y1="85" x2="140" y2="108" stroke="#0f172a" stroke-width="2.5"/>
+          <g id="e3-w" transform="translate(0,0)">
+            <polygon points="118,108 162,108 170,145 110,145" fill="#f59e0b" stroke="#0f172a" stroke-width="2.5"/>
+            <text x="140" y="132" text-anchor="middle" font-size="13" font-weight="bold">W = mg</text>
+          </g>
+        </svg><div id="e3-st" class="status-pill">Select mass of the object</div>`,
+        ctrlHtml: `<h3>⚖️ Spring Balance</h3>
+          <div class="s-group"><div class="s-head"><span>Mass (m)</span><span class="s-val" id="e3-mv">0.5 kg</span></div><input id="e3-m" type="range" class="sl" min="0.1" max="2.0" step="0.1" value="0.5" oninput="e3U()"></div>
+          <button class="btn btn-green" onclick="e3C()">🧮 Calculate Weight (W)</button>`
+      });
+    }
+    function e3U() {
+      const m = +document.getElementById('e3-m').value;
+      document.getElementById('e3-mv').textContent = m.toFixed(1) + ' kg';
+      const dy = m * 12;
+      document.getElementById('e3-l').setAttribute('y2', 100 + dy);
+      document.getElementById('e3-w').setAttribute('transform', `translate(0, ${dy - 8})`);
+    }
+    function e3C() {
+      const m = +document.getElementById('e3-m').value, w = m * 9.8;
+      document.getElementById('e3-st').textContent = `✓ Weight W = ${w.toFixed(2)} N`; document.getElementById('e3-st').className = 'status-pill ok';
+      document.getElementById('calc-b-3').innerHTML = `W = m × g = ${m.toFixed(1)} × 9.8 = <b>${w.toFixed(2)} N</b>`;
+      document.getElementById('conc-3').textContent = `The weight of the given object is ${w.toFixed(2)} N.`;
+      showResult(3); markDone(3);
+    }
+
+    function e4() {
+      return shell({
+        id: 4, title: '4. Archimedes Principle – Density of a Solid',
+        aim: 'To find the density ρ = m / V of a solid using mass and displaced water volume.',
+        stageHtml: `<svg viewBox="0 0 280 160" style="width:100%;max-width:260px">
+          <rect x="75" y="35" width="130" height="110" rx="8" fill="#bae6fd" stroke="#0f172a" stroke-width="3"/>
+          <path d="M115 115L128 85L158 90L168 122L136 132Z" fill="#64748b" stroke="#0f172a" stroke-width="2.5"/>
+          <text x="140" y="25" text-anchor="middle" font-size="12" font-weight="bold">Water Displacement</text>
+        </svg><div id="e4-st" class="status-pill">Set mass and displaced volume</div>`,
+        ctrlHtml: `<h3>💧 Archimedes Measurements</h3>
+          <div class="s-group"><div class="s-head"><span>Mass (m)</span><span class="s-val" id="e4-mv">200 g</span></div><input id="e4-m" type="range" class="sl" min="50" max="500" step="10" value="200" oninput="document.getElementById('e4-mv').textContent=this.value+' g'"></div>
+          <div class="s-group"><div class="s-head"><span>Displaced Volume (V)</span><span class="s-val" id="e4-vv">80 cm³</span></div><input id="e4-v" type="range" class="sl" min="20" max="200" step="5" value="80" oninput="document.getElementById('e4-vv').textContent=this.value+' cm³'"></div>
+          <button class="btn btn-green" onclick="e4C()">🧮 Calculate Density</button>`
+      });
+    }
+    function e4C() {
+      const m = +document.getElementById('e4-m').value, v = +document.getElementById('e4-v').value, d = m / v;
+      document.getElementById('e4-st').textContent = `✓ Density = ${d.toFixed(2)} g/cm³`; document.getElementById('e4-st').className = 'status-pill ok';
+      document.getElementById('calc-b-4').innerHTML = `Density ρ = m / V = ${m} / ${v} = <b>${d.toFixed(2)} g/cm³</b> (${(d*1000).toFixed(0)} kg/m³)`;
+      document.getElementById('conc-4').textContent = `The density of the given solid is ${d.toFixed(2)} g/cm³.`;
+      showResult(4); markDone(4);
+    }
+
+    function e5() {
+      return shell({
+        id: 5, title: '5. Identification of Anion (Carbonate / Sulphate)',
+        aim: 'To identify Carbonate or Sulphate anion using dilute HCl and BaCl₂ tests.',
+        stageHtml: `<div style="display:flex;flex-direction:column;align-items:center">
+          <div id="e5-tube" style="width:74px;height:140px;border:4px solid #0f172a;border-top:none;border-radius:0 0 36px 36px;background:#e2e8f0;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;transition:background .5s">
+            <div id="e5-fx" class="hidden anim-rise" style="font-size:24px;margin-bottom:8px">🫧</div>
+          </div>
+        </div><div id="e5-st" class="status-pill">Choose a reagent to test</div>`,
+        ctrlHtml: `<h3>🧪 Anion Test</h3>
+          <button class="btn btn-amber" onclick="e5T('c')">🧪 Add dilute HCl (Effervescence)</button>
+          <button class="btn btn-blue" onclick="e5T('s')">💧 Add BaCl₂ (White Precipitate)</button>`
+      });
+    }
+    function e5T(t) {
+      sfx('click'); const isC = t === 'c';
+      const tube = document.getElementById('e5-tube'), fx = document.getElementById('e5-fx');
+      if (isC) { tube.style.background = '#bae6fd'; fx.classList.remove('hidden'); }
+      else { tube.style.background = '#f8fafc'; fx.classList.add('hidden'); }
+      document.getElementById('e5-st').textContent = isC ? '✓ CO₂ evolved → Carbonate' : '✓ White precipitate (BaSO₄) → Sulphate';
+      document.getElementById('e5-st').className = 'status-pill ok';
+      document.getElementById('calc-b-5').innerHTML = isC ? 'Brisk effervescence with dilute HCl confirms CO₂ gas.' : 'White insoluble precipitate of BaSO₄ is formed with BaCl₂.';
+      document.getElementById('conc-5').textContent = isC ? 'The given salt contains Carbonate (CO₃²⁻) anion.' : 'The given salt contains Sulphate (SO₄²⁻) anion.';
+      showResult(5); markDone(5);
+    }
+
+    function e6() {
+      return shell({
+        id: 6, title: '6. Neutralization Reaction (Acid + Base → Salt + Water)',
+        aim: 'To observe pH change during neutralization of HCl with NaOH.',
+        stageHtml: `<div id="e6-beak" style="width:120px;height:130px;border:4px solid #0f172a;border-top:none;border-radius:0 0 22px 22px;background:#fca5a5;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;transition:background .4s">pH 2</div>
+          <div id="e6-st" class="status-pill">Add NaOH solution</div>`,
+        ctrlHtml: `<h3>⚗️ Titration / Neutralization</h3>
+          <div class="s-group"><div class="s-head"><span>NaOH Added</span><span class="s-val" id="e6-vv">0 mL (pH 2)</span></div><input id="e6-v" type="range" class="sl" min="0" max="20" step="2" value="0" oninput="e6U()"></div>`
+      });
+    }
+    function e6U() {
+      const v = +document.getElementById('e6-v').value;
+      const ph = v < 10 ? 2 + Math.round(v / 3) : (v === 10 ? 7 : 7 + Math.round((v - 10) / 2));
+      document.getElementById('e6-vv').textContent = `${v} mL (pH ${ph})`;
+      const beak = document.getElementById('e6-beak');
+      beak.textContent = 'pH ' + ph;
+      beak.style.background = ph < 7 ? '#fca5a5' : (ph === 7 ? '#86efac' : '#93c5fd');
+      const st = document.getElementById('e6-st');
+      if (v === 10) {
+        st.textContent = '✓ pH = 7 (Neutralization reached!)'; st.className = 'status-pill ok';
+        document.getElementById('calc-b-6').innerHTML = 'HCl + NaOH → NaCl + H₂O (at equal volume, pH = 7).';
+        document.getElementById('conc-6').textContent = 'Acid reacts with base to form salt and water (Neutralization).';
+        showResult(6); markDone(6);
+      } else {
+        st.textContent = ph < 7 ? 'Acidic (pH < 7)' : 'Basic (pH > 7)'; st.className = 'status-pill warn';
+      }
+    }
+
+    function e7() {
+      return shell({
+        id: 7, title: '7. Boiling Point of Water (100°C)',
+        aim: 'To determine the boiling point of pure water using a thermometer.',
+        stageHtml: `<div style="width:120px;height:130px;border:4px solid #0f172a;border-top:none;border-radius:0 0 22px 22px;background:#bae6fd;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:22px"><span id="e7-i">🌡️</span><span id="e7-tval">28°C</span></div>
+          <div id="e7-st" class="status-pill">Heat the water</div>`,
+        ctrlHtml: `<h3>🌡️ Temperature Control</h3>
+          <div class="s-group"><div class="s-head"><span>Temperature</span><span class="s-val" id="e7-tv">28°C</span></div><input id="e7-t" type="range" class="sl" min="28" max="100" step="2" value="28" oninput="e7U()"></div>`
+      });
+    }
+    function e7U() {
+      const t = +document.getElementById('e7-t').value;
+      document.getElementById('e7-tv').textContent = t + '°C';
+      document.getElementById('e7-tval').textContent = t + '°C';
+      if (t >= 100) {
+        document.getElementById('e7-i').textContent = '♨️';
+        document.getElementById('e7-st').textContent = '✓ Water boils at 100°C'; document.getElementById('e7-st').className = 'status-pill ok';
+        document.getElementById('calc-b-7').innerHTML = 'Temperature remains constant at <b>100°C</b> during boiling.';
+        document.getElementById('conc-7').textContent = 'The boiling point of pure water is 100°C.';
+        showResult(7); markDone(7);
+      }
+    }
+
+    function e8() {
+      return shell({
+        id: 8, title: '8. Melting Point of Ice (0°C)',
+        aim: 'To determine the melting point of ice using a thermometer.',
+        stageHtml: `<div style="font-size:64px" id="e8-i">🧊</div><div id="e8-st" class="status-pill">Observe ice melting</div>`,
+        ctrlHtml: `<h3>🧊 Melting Observation</h3><button class="btn btn-blue" onclick="e8Run()">❄️ Check Thermometer</button>`
+      });
+    }
+    function e8Run() {
+      sfx('chime'); document.getElementById('e8-i').textContent = '💧';
+      document.getElementById('e8-st').textContent = '✓ Constant at 0°C while melting'; document.getElementById('e8-st').className = 'status-pill ok';
+      document.getElementById('calc-b-8').innerHTML = 'Temperature stays constant at <b>0°C</b> until all ice melts into water.';
+      document.getElementById('conc-8').textContent = 'The melting point of ice is 0°C.';
+      showResult(8); markDone(8);
+    }
+
+    function e9() {
+      return shell({
+        id: 9, title: '9. Identification of Plant Cell and Animal Cell',
+        aim: 'To distinguish between plant cell and animal cell under a microscope.',
+        stageHtml: `<div style="width:170px;height:170px;border-radius:50%;border:8px solid #1e293b;background:#f8fafc;display:flex;align-items:center;justify-content:center;font-size:64px" id="e9-i">🔬</div>
+          <div id="e9-st" class="status-pill">Select a slide</div>`,
+        ctrlHtml: `<h3>🔬 Slide Selection</h3>
+          <button class="btn btn-green" onclick="e9P('p')">🟢 Plant Cell</button>
+          <button class="btn btn-red" onclick="e9P('a')">🔴 Animal Cell</button>`
+      });
+    }
+    function e9P(t) {
+      sfx('click'); const isP = t === 'p';
+      document.getElementById('e9-i').textContent = isP ? '🟩' : '🔴';
+      document.getElementById('e9-st').textContent = '✓ Identified'; document.getElementById('e9-st').className = 'status-pill ok';
+      document.getElementById('calc-b-9').innerHTML = isP ? 'Plant Cell: Rigid cell wall, chloroplasts, and a large central vacuole are present.' : 'Animal Cell: No cell wall, centrosome is present, vacuoles are small.';
+      document.getElementById('conc-9').textContent = `The given slide is identified as a ${isP ? 'Plant Cell' : 'Animal Cell'}.`;
+      showResult(9); markDone(9);
+    }
+
+    function e10() {
+      return shell({
+        id: 10, title: '10. Test for Starch in a Leaf (Iodine Test)',
+        aim: 'To prove the presence of starch in a green leaf using iodine solution.',
+        stageHtml: `<div id="e10-i" style="font-size:74px">🍃</div><div id="e10-st" class="status-pill">Add iodine drops to the leaf</div>`,
+        ctrlHtml: `<h3>🍃 Starch Test</h3><button class="btn btn-purple" onclick="e10T()">💧 Add Iodine Solution</button>`
+      });
+    }
+    function e10T() {
+      sfx('chime'); document.getElementById('e10-i').textContent = '🫐';
+      document.getElementById('e10-st').textContent = '✓ Leaf turned blue-black!'; document.getElementById('e10-st').className = 'status-pill ok';
+      document.getElementById('calc-b-10').innerHTML = 'Starch reacts with iodine solution to produce a blue-black colour.';
+      document.getElementById('conc-10').textContent = 'The presence of starch in the leaf is confirmed.';
+      showResult(10); markDone(10);
+    }
+
+    function e11() {
+      return shell({
+        id: 11, title: '11. Human Digestive System',
+        aim: 'To identify the major parts and functions of the human digestive system.',
+        stageHtml: `<div id="e11-i" style="font-size:74px">🫁</div><div id="e11-st" class="status-pill">Select a part</div>`,
+        ctrlHtml: `<h3>🍽️ Parts</h3>
+          <button class="btn btn-amber" onclick="e11P('s')">Stomach</button>
+          <button class="btn btn-blue" onclick="e11P('si')">Small Intestine</button>
+          <button class="btn btn-green" onclick="e11P('li')">Large Intestine</button>`
+      });
+    }
+    function e11P(p) {
+      sfx('click');
+      const m = {
+        s: ['Stomach', 'Secretes HCl and pepsin to digest proteins.'],
+        si: ['Small Intestine', 'Site of complete digestion and absorption of nutrients.'],
+        li: ['Large Intestine', 'Absorbs water and removes waste material.']
+      }[p];
+      document.getElementById('e11-st').textContent = `✓ ${m[0]}`; document.getElementById('e11-st').className = 'status-pill ok';
+      document.getElementById('calc-b-11').innerHTML = `<b>${m[0]}:</b> ${m[1]}`;
+      document.getElementById('conc-11').textContent = `${m[0]} of the human digestive system is identified.`;
+      showResult(11); markDone(11);
+    }
+
+    function e12() {
+      return shell({
+        id: 12, title: '12. Human Kidney and Nephron Structure',
+        aim: 'To identify the human kidney and its functional unit, the nephron.',
+        stageHtml: `<div id="e12-i" style="font-size:74px">🫘</div><div id="e12-st" class="status-pill">Select a model</div>`,
+        ctrlHtml: `<h3>🫘 Model Selection</h3>
+          <button class="btn btn-red" onclick="e12P('k')">Kidney</button>
+          <button class="btn btn-purple" onclick="e12P('n')">Nephron</button>`
+      });
+    }
+    function e12P(p) {
+      sfx('click'); const isK = p === 'k';
+      document.getElementById('e12-st').textContent = '✓ Identified'; document.getElementById('e12-st').className = 'status-pill ok';
+      document.getElementById('calc-b-12').innerHTML = isK ? '<b>Kidney:</b> Bean-shaped organs that filter blood to form urine.' : '<b>Nephron:</b> Structural and functional unit of kidney (Bowman\'s capsule, glomerulus).';
+      document.getElementById('conc-12').textContent = `The given model is identified as ${isK ? 'Human Kidney' : 'Nephron'}.`;
+      showResult(12); markDone(12);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => goHome(false));
+    else goHome(false);
+  </script>
+</body>
+</html>
